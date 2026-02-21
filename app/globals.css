@@ -2,9 +2,9 @@
 
 
 @theme inline {
-  --color-textDark: #382515;
   --color-background: #f9f2e2;
   --color-backgroundLight: #FEFCF0;
+  --color-textDark: #432c19;
   --color-textmid: #915436;
   --color-textLight: #b66943;
 }
@@ -19,6 +19,39 @@ select:-webkit-autofill,
 select:-webkit-autofill:hover,
 select:-webkit-autofill:focus {
   border: none;
-  -webkit-text-fill-color: #382515;
   -webkit-box-shadow: 0 0 0px 1000px #FEFCF0 inset;
+  -webkit-text-fill-color: #382515;
+}
+
+.scroll-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scroll-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #915436 transparent;
+}
+
+* ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+* ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+* ::-webkit-scrollbar-thumb {
+  background-color: rgba(120, 120, 120, 0);
+  border-radius: 999px;
+  transition: background-color 0.2s ease;
+}
+
+* ::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(120, 120, 120, 0.7);
 }

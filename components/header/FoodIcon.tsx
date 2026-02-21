@@ -1,7 +1,6 @@
 "use client";
-import { motion } from "motion/react";
-
 import Image from "next/image";
+import { motion } from "motion/react";
 
 export default function FoodIcon({
   color,

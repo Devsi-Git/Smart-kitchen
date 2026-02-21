@@ -1,4 +1,4 @@
-import BGicons from "../general/BGicons";
+import BGicons from "./BGicons";
 import HeroSection from "./HeroSection";
 
 export default function Header() {

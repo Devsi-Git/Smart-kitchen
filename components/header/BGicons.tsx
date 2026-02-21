@@ -1,8 +1,8 @@
-import FoodIcon from "../general/FoodIcon";
+import FoodIcon from "./FoodIcon";
 
 export default function BGicons() {
   return (
-    <div className=" relativeflex">
+    <div>
       <FoodIcon
         pic="https://hczxryeswjqlhpmrtsdp.supabase.co/storage/v1/object/public/pics/foods/burger.png"
         position="left-10 top-70"

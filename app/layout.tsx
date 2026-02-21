@@ -29,7 +29,7 @@ export default function RootLayout({
       dir="rtl"
       className={`${beiruti.variable} ${beiruti.className}`}
     >
-      <body className="min-h-screen bg-background  text-textDark antialiased">
+      <body className="min-h-screen  bg-background  text-textDark antialiased">
         <NavBar />
         {children}
         {modal}

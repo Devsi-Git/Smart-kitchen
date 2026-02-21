@@ -1,9 +1,10 @@
 "use server";
+
 import { authSchema } from "../schema/authSchema";
-import supabase from "./initial";
+import createSupabaseServer from "./initial";
 
 type userData = {
-  Session: object | null;
+  session: object | null;
   user: object | null;
   error: string | null;
 };
@@ -16,11 +17,13 @@ export async function auth(data: {
 
   if (!validated.success) {
     return {
-      Session: null,
+      session: null,
       user: null,
-      error: "داده‌های ورودی اشتباه است .",
+      error: "داده‌های ورودی اشتباه است.",
     };
   }
+
+  const supabase = await createSupabaseServer();
 
   const { data: signUpData, error: signUpErr } = await supabase.auth.signUp({
     email: validated.data.email,
@@ -28,43 +31,38 @@ export async function auth(data: {
   });
 
   if (signUpErr) {
-    if (signUpErr?.code === "user_already_exists") {
+    if (signUpErr.code === "user_already_exists") {
       const { data: loginData, error: loginErr } =
         await supabase.auth.signInWithPassword({
           email: validated.data.email,
           password: validated.data.password,
         });
       if (loginErr) {
-        if (loginErr?.code === "invalid_credentials") {
-          return {
-            Session: null,
-            user: null,
-            error: "داده‌های ورودی اشتباه است .",
-          };
-        } else {
-          return {
-            Session: null,
-            user: null,
-            error: "ارتباط خود را چک کنید .",
-          };
-        }
+        console.log(loginErr);
+        return {
+          session: null,
+          user: null,
+          error:
+            loginErr.code === "invalid_credentials"
+              ? "داده‌های ورودی اشتباه است ."
+              : "ارتباط خود را چک کنید .",
+        };
       }
       return {
-        Session: loginData.session,
+        session: loginData.session,
         user: loginData.user,
         error: null,
       };
-    } else {
-      return {
-        Session: null,
-        user: null,
-        error: "ارتباط خود را چک کنید .",
-      };
     }
+    console.log(signUpErr);
+    return {
+      session: null,
+      user: null,
+      error: "ارتباط خود را چک کنید.",
+    };
   }
-
   return {
-    Session: signUpData.session,
+    session: signUpData.session,
     user: signUpData.user,
     error: null,
   };

@@ -4,7 +4,7 @@ import Logo from "@/components/general/Logo";
 
 export default function page() {
   return (
-    <div className="fixed inset-0 flex items-center z-20 justify-center">
+    <main className="fixed inset-0 flex items-center z-20 justify-center">
       <Closer />
       <div className="bg-backgroundLight z-30 flex flex-col items-center w-150 h-110 rounded-3xl shadow-2xl">
         <div className="scale-35 -top-7 relative">
@@ -15,6 +15,6 @@ export default function page() {
         </h2>
         <Form />
       </div>
-    </div>
+    </main>
   );
 }
